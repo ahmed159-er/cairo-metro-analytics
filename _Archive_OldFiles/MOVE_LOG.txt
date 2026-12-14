@@ -1,0 +1,22 @@
+﻿CAIRO FOLDER MOVE LOG - 2026-12-15 01:08:41
+Root: E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO
+
+E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\Cairo_Metro_Cleaned.xlsx -> E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\01_Excel\Cairo_Metro_Cleaned.xlsx
+E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\SQLQuery1.sql -> E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\02_SQL\SQLQuery1.sql
+E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\CairoMetro_PBIP -> E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\03_PowerBI\CairoMetro_PBIP
+E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\Cairo_Metro_Students\Cairo_Metro_Students.xlsx -> E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\_Archive_OldFiles\Raw_Data\Cairo_Metro_Students.xlsx
+E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\Cairo_Metro_Students\Incidents.csv -> E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\_Archive_OldFiles\Raw_Data\Incidents.csv
+E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\Cairo_Metro_Students\Lines.csv -> E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\_Archive_OldFiles\Raw_Data\Lines.csv
+E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\Cairo_Metro_Students\Station_Activity.csv -> E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\_Archive_OldFiles\Raw_Data\Station_Activity.csv
+E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\Cairo_Metro_Students\Station_Lines.csv -> E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\_Archive_OldFiles\Raw_Data\Station_Lines.csv
+E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\Cairo_Metro_Students\Stations.csv -> E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\_Archive_OldFiles\Raw_Data\Stations.csv
+E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\Cairo_Metro_Students\Trips.csv -> E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\_Archive_OldFiles\Raw_Data\Trips.csv
+E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\Cairo_Metro_Prepared_Data.xlsx -> E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\_Archive_OldFiles\Old_Versions\Cairo_Metro_Prepared_Data.xlsx
+E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\Cairo_Metro_Prepared_Data - Copy.xlsx -> E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\_Archive_OldFiles\Old_Versions\Cairo_Metro_Prepared_Data - Copy.xlsx
+E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\Metro.xlsx -> E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\_Archive_OldFiles\Old_Versions\Metro.xlsx
+E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\Cairo_Metro_Students\1.pbix -> E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\_Archive_OldFiles\Old_PowerBI\1.pbix
+E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\Cairo_Metro_Students\123.pbix -> E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\_Archive_OldFiles\Old_PowerBI\123.pbix
+E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\power bi -> E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\_Archive_OldFiles\Old_PowerBI\power bi
+E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\Cairo_Metro_Students -> E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\_Archive_OldFiles\Raw_Data\Cairo_Metro_Students
+E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\Cairo_Metro_SQL.zip -> E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\_Archive_OldFiles\Zips_and_Temp\Cairo_Metro_SQL.zip
+E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\~$Cairo_Metro_Cleaned.xlsx -> E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\_Archive_OldFiles\Temp_Locks\~$Cairo_Metro_Cleaned.xlsx

@@ -1,0 +1,58 @@
+table _Measures
+	lineageTag: 47000000-0000-4000-8000-000000000001
+
+	measure 'Total Entries' = SUM(Station_Activity[passenger_entries])
+		formatString: #,##0
+		lineageTag: 47000000-0000-4000-8000-000000000002
+
+	measure 'Total Exits' = SUM(Station_Activity[passenger_exits])
+		formatString: #,##0
+		lineageTag: 47000000-0000-4000-8000-000000000003
+
+	measure 'Avg Daily Entries' = DIVIDE([Total Entries], DISTINCTCOUNT(Station_Activity[date]), 0)
+		formatString: #,##0
+		lineageTag: 47000000-0000-4000-8000-000000000004
+
+	measure 'Avg Entries per Record' = AVERAGE(Station_Activity[passenger_entries])
+		formatString: #,##0
+		lineageTag: 47000000-0000-4000-8000-000000000005
+
+	measure 'Total Trips' = COUNTROWS(Trips)
+		formatString: #,##0
+		lineageTag: 47000000-0000-4000-8000-000000000006
+
+	measure 'Avg Delay' = AVERAGE(Trips[delay_minutes])
+		formatString: 0.0
+		lineageTag: 47000000-0000-4000-8000-000000000007
+
+	measure 'On-Time %' = DIVIDE(CALCULATE(COUNTROWS(Trips), Trips[delay_minutes] <= 2), COUNTROWS(Trips), 0)
+		formatString: 0.0%
+		lineageTag: 47000000-0000-4000-8000-000000000008
+
+	measure 'Total Incidents' = COUNTROWS(Incidents)
+		formatString: #,##0
+		lineageTag: 47000000-0000-4000-8000-000000000009
+
+	measure 'Avg Resolution Time' = AVERAGE(Incidents[resolution_minutes])
+		formatString: 0.0
+		lineageTag: 47000000-0000-4000-8000-000000000010
+
+	measure 'Incident Rate per 1000' = DIVIDE([Total Incidents], COUNTROWS(Station_Activity), 0) * 1000
+		formatString: 0.0
+		lineageTag: 47000000-0000-4000-8000-000000000011
+
+	column _Measures
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 47000000-0000-4000-8000-000000000012
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [_Measures]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("_Measures", 1)
+

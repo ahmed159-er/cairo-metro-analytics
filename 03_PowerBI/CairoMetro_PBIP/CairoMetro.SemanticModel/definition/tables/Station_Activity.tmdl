@@ -1,0 +1,84 @@
+table Station_Activity
+	lineageTag: 45000000-0000-4000-8000-000000000001
+
+	column activity_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 45000000-0000-4000-8000-000000000002
+		summarizeBy: none
+		sourceColumn: activity_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column station_line_id
+		dataType: string
+		isHidden
+		lineageTag: 45000000-0000-4000-8000-000000000003
+		summarizeBy: none
+		sourceColumn: station_line_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 45000000-0000-4000-8000-000000000004
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 45000000-0000-4000-8000-000000000005
+		summarizeBy: none
+		sourceColumn: hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column passenger_entries
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 45000000-0000-4000-8000-000000000006
+		summarizeBy: sum
+		sourceColumn: passenger_entries
+
+		annotation SummarizationSetBy = Automatic
+
+	column passenger_exits
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 45000000-0000-4000-8000-000000000007
+		summarizeBy: sum
+		sourceColumn: passenger_exits
+
+		annotation SummarizationSetBy = Automatic
+
+	column ticket_category
+		dataType: string
+		lineageTag: 45000000-0000-4000-8000-000000000008
+		summarizeBy: none
+		sourceColumn: ticket_category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Station_Activity = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(FilePath), null, true),
+				    Station_Activity_Sheet = Source{[Item="Station_Activity",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Station_Activity_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"activity_id", Int64.Type}, {"station_line_id", type text}, {"date", type date}, {"hour", Int64.Type}, {"passenger_entries", Int64.Type}, {"passenger_exits", Int64.Type}, {"ticket_category", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

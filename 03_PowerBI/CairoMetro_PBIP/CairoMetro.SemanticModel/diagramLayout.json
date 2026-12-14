@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1144.3103222293139,
+            "y": 364.02299579402245
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "47000000-0000-4000-8000-000000000001",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 276.46505999271369,
+            "y": 207.80294591631241
+          },
+          "nodeIndex": "Dim_Date",
+          "nodeLineageTag": "40000000-0000-4000-8000-000000000001",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 49.999999999999986,
+            "y": 802.0459915880449
+          },
+          "nodeIndex": "Incidents",
+          "nodeLineageTag": "46000000-0000-4000-8000-000000000001",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 910.13908171765615,
+            "y": 167.01497480905027
+          },
+          "nodeIndex": "Lines",
+          "nodeLineageTag": "42000000-0000-4000-8000-000000000001",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.03271415199691,
+            "y": 533.14293481168465
+          },
+          "nodeIndex": "Station_Activity",
+          "nodeLineageTag": "45000000-0000-4000-8000-000000000001",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 623.27617939453535,
+            "y": 444.1981405754035
+          },
+          "nodeIndex": "Station_Lines",
+          "nodeLineageTag": "43000000-0000-4000-8000-000000000001",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 910.310322229314,
+            "y": 631.55918488601492
+          },
+          "nodeIndex": "Stations",
+          "nodeLineageTag": "41000000-0000-4000-8000-000000000001",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 563.463858116434,
+            "y": -50
+          },
+          "nodeIndex": "Trips",
+          "nodeLineageTag": "44000000-0000-4000-8000-000000000001",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

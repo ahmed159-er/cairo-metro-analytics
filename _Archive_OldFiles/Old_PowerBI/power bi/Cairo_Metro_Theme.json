@@ -1,0 +1,38 @@
+{
+  "name": "Cairo Metro Executive",
+  "dataColors": [
+    "#0077B6",
+    "#00A896",
+    "#F4A261",
+    "#E76F51",
+    "#264653",
+    "#2A9D8F",
+    "#E9C46A",
+    "#6C757D",
+    "#8ECAE6",
+    "#023047"
+  ],
+  "background": "#F7F9FC",
+  "foreground": "#17202A",
+  "tableAccent": "#0077B6",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "fontFamily": "Arial",
+        "title": [
+          {
+            "fontFamily": "Arial",
+            "fontSize": 12,
+            "color": { "solid": { "color": "#17202A" } }
+          }
+        ],
+        "labels": [
+          {
+            "fontFamily": "Arial",
+            "color": { "solid": { "color": "#17202A" } }
+          }
+        ]
+      }
+    }
+  }
+}

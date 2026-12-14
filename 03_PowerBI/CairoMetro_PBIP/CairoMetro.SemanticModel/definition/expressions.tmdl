@@ -1,0 +1,7 @@
+expression FilePath = "E:\corce\data analysis\createva\task\مطلوب للتقديم\CAIRO\01_Excel\Cairo_Metro_Cleaned.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 20000000-0000-4000-8000-000000000001
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

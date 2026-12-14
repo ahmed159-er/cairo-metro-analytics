@@ -1,0 +1,52 @@
+table Stations
+	lineageTag: 41000000-0000-4000-8000-000000000001
+
+	column station_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 41000000-0000-4000-8000-000000000002
+		summarizeBy: none
+		sourceColumn: station_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column station_ar
+		dataType: string
+		lineageTag: 41000000-0000-4000-8000-000000000003
+		summarizeBy: none
+		sourceColumn: station_ar
+
+		annotation SummarizationSetBy = Automatic
+
+	column station_en
+		dataType: string
+		lineageTag: 41000000-0000-4000-8000-000000000004
+		summarizeBy: none
+		sourceColumn: station_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_interchange
+		dataType: string
+		lineageTag: 41000000-0000-4000-8000-000000000005
+		summarizeBy: none
+		sourceColumn: is_interchange
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Stations = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(FilePath), null, true),
+				    Stations_Sheet = Source{[Item="Stations",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Stations_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"station_id", Int64.Type}, {"station_ar", type text}, {"station_en", type text}, {"is_interchange", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

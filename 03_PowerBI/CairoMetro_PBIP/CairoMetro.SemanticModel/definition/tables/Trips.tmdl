@@ -1,0 +1,76 @@
+table Trips
+	lineageTag: 44000000-0000-4000-8000-000000000001
+
+	column trip_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 44000000-0000-4000-8000-000000000002
+		summarizeBy: none
+		sourceColumn: trip_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 44000000-0000-4000-8000-000000000003
+		summarizeBy: none
+		sourceColumn: line_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 44000000-0000-4000-8000-000000000004
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column departure_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 44000000-0000-4000-8000-000000000005
+		summarizeBy: none
+		sourceColumn: departure_hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column direction
+		dataType: string
+		lineageTag: 44000000-0000-4000-8000-000000000006
+		summarizeBy: none
+		sourceColumn: direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column delay_minutes
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 44000000-0000-4000-8000-000000000007
+		summarizeBy: sum
+		sourceColumn: delay_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Trips = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(FilePath), null, true),
+				    Trips_Sheet = Source{[Item="Trips",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Trips_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"trip_id", Int64.Type}, {"line_id", Int64.Type}, {"date", type date}, {"departure_hour", Int64.Type}, {"direction", type text}, {"delay_minutes", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

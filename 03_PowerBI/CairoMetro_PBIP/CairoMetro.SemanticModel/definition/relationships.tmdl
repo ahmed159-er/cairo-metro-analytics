@@ -1,0 +1,28 @@
+relationship 30000000-0000-4000-8000-000000000001
+	fromColumn: Trips.date
+	toColumn: Dim_Date.Date
+
+relationship 30000000-0000-4000-8000-000000000002
+	fromColumn: Station_Activity.date
+	toColumn: Dim_Date.Date
+
+relationship 30000000-0000-4000-8000-000000000003
+	fromColumn: Trips.line_id
+	toColumn: Lines.line_id
+
+relationship 30000000-0000-4000-8000-000000000004
+	fromColumn: Station_Lines.line_id
+	toColumn: Lines.line_id
+
+relationship 30000000-0000-4000-8000-000000000005
+	fromColumn: Station_Lines.station_id
+	toColumn: Stations.station_id
+
+relationship 30000000-0000-4000-8000-000000000006
+	fromColumn: Station_Activity.station_line_id
+	toColumn: Station_Lines.station_line_id
+
+relationship 30000000-0000-4000-8000-000000000007
+	fromColumn: Incidents.activity_id
+	toColumn: Station_Activity.activity_id
+

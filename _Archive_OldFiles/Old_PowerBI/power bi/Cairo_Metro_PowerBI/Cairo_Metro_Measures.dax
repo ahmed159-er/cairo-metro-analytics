@@ -1,0 +1,110 @@
+-- Cairo Metro Power BI Measures
+-- Create these measures in Power BI using the exact table and column names.
+
+-- Date dimension
+DimDate =
+ADDCOLUMNS(
+    CALENDAR(
+        MINX(Station_Activity, Station_Activity[date]),
+        MAXX(Station_Activity, Station_Activity[date])
+    ),
+    "Year", YEAR([Date]),
+    "Month Number", MONTH([Date]),
+    "Month", FORMAT([Date], "YYYY-MM"),
+    "Month Name", FORMAT([Date], "MMMM"),
+    "Quarter", "Q" & FORMAT([Date], "Q"),
+    "Day", DAY([Date]),
+    "Day Name", FORMAT([Date], "dddd")
+)
+
+-- Core ridership measures
+Total Entries = SUM(Station_Activity[passenger_entries])
+Total Exits = SUM(Station_Activity[passenger_exits])
+Net Passenger Flow = [Total Entries] - [Total Exits]
+Total Passenger Movements = [Total Entries] + [Total Exits]
+
+-- Activity measures
+Activity Records = COUNTROWS(Station_Activity)
+Active Stations = DISTINCTCOUNT(Station_Activity[station_line_id])
+Average Entries per Activity = DIVIDE([Total Entries], [Activity Records])
+Average Exits per Activity = DIVIDE([Total Exits], [Activity Records])
+
+-- Trip measures
+Total Trips = COUNTROWS(Trips)
+Average Delay Minutes = AVERAGE(Trips[delay_minutes])
+Maximum Delay Minutes = MAX(Trips[delay_minutes])
+Delayed Trips = CALCULATE([Total Trips], Trips[delay_minutes] > 0)
+Delayed Trip Rate = DIVIDE([Delayed Trips], [Total Trips])
+
+-- Incident measures
+Total Incidents = COUNTROWS(Incidents)
+Average Resolution Minutes = AVERAGE(Incidents[resolution_minutes])
+Maximum Resolution Minutes = MAX(Incidents[resolution_minutes])
+Incidents Over 60 Minutes = CALCULATE([Total Incidents], Incidents[resolution_minutes] > 60)
+Incidents Over 60 Rate = DIVIDE([Incidents Over 60 Minutes], [Total Incidents])
+
+-- Peak period classification
+Peak Entries =
+CALCULATE(
+    [Total Entries],
+    Station_Activity[hour] >= 7,
+    Station_Activity[hour] <= 9
+)
+
+Evening Peak Entries =
+CALCULATE(
+    [Total Entries],
+    Station_Activity[hour] >= 16,
+    Station_Activity[hour] <= 19
+)
+
+-- Ticket analysis
+Ticket Share =
+DIVIDE(
+    [Total Entries],
+    CALCULATE([Total Entries], ALL(Station_Activity[ticket_category]))
+)
+
+-- Time intelligence
+Entries Previous Day =
+CALCULATE(
+    [Total Entries],
+    DATEADD(DimDate[Date], -1, DAY)
+)
+
+Entries Change vs Previous Day = [Total Entries] - [Entries Previous Day]
+
+Entries Change % = DIVIDE([Entries Change vs Previous Day], [Entries Previous Day])
+
+Entries MTD = TOTALMTD([Total Entries], DimDate[Date])
+Entries YTD = TOTALYTD([Total Entries], DimDate[Date])
+
+-- Quality / operational indicators
+Performance Score = DIVIDE([Total Entries], 1 + [Average Delay Minutes])
+
+Service Health =
+SWITCH(
+    TRUE(),
+    [Average Delay Minutes] <= 3 && [Incidents Over 60 Rate] <= 0.20, "Good",
+    [Average Delay Minutes] <= 6 && [Incidents Over 60 Rate] <= 0.35, "Watch",
+    "Needs Attention"
+)
+
+-- Ranking measures
+Station Ridership Rank =
+RANKX(
+    ALL(Stations[station_ar]),
+    [Total Entries],
+    ,
+    DESC,
+    DENSE
+)
+
+Line Delay Rank =
+RANKX(
+    ALL(Lines[line_name]),
+    [Average Delay Minutes],
+    ,
+    DESC,
+    DENSE
+)

@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["FilePath","Stations","Lines","Station_Lines","Trips","Station_Activity","Incidents"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Dim_Date
+ref table Stations
+ref table Lines
+ref table Station_Lines
+ref table Trips
+ref table Station_Activity
+ref table Incidents
+ref table _Measures
+
+ref cultureInfo en-US
+
